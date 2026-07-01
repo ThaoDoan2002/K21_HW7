@@ -1,0 +1,131 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: content-box;
+}
+
+html {
+    font-size: 10px;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    height: 300px;
+    background-color: white;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.12)
+}
+
+.top {
+    height: 75%;
+    border-radius: 10px 10px 0 0;
+    flex-shrink: 0;
+}
+
+.bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px;
+}
+
+.frame .top {
+    background: linear-gradient(90deg,
+            rgba(128, 128, 128, 0.236),
+            rgba(128, 128, 128, 0.05),
+            rgba(128, 128, 128, 0.236));
+    background-size: 200% 100%;
+    background-position: 100% 100%;
+    transition: background-position 0.5s ease;
+}
+
+.frame .bottom .item {
+    height: 10px;
+    flex-grow: 0;
+    border-radius: 8px;
+    background: linear-gradient(90deg,
+            rgba(128, 128, 128, 0.236),
+            rgba(128, 128, 128, 0.05),
+            rgba(128, 128, 128, 0.236));
+    background-size: 200% 100%;
+    background-position: 100% 100%;
+    transition: background-position 0.5s ease;
+}
+
+.frame .bottom .item-center {
+    width: 65%;
+}
+
+.frame .bottom .item-bottom {
+    width: 45%;
+}
+
+.content .bottom p {
+    font-size: 1.4rem;
+    color: gray
+}
+
+.wrapper .instruction {
+    color: grey;
+    font-size: 1.4rem;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.content .top {
+    background: linear-gradient(to bottom right, #a8b4e8, #d4a0c8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.content .top,
+.content .bottom {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.wrapper:hover .content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease;
+}
+
+.wrapper:hover .content .top,
+.wrapper:hover .content .bottom {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease 0.4s;
+}
+
+.wrapper:hover .frame .top {
+    background-position: 0% 100%;
+    transition: none;
+}
+
+.wrapper:hover .frame .bottom .item {
+    background-position: 0% 100%;
+    transition: none;
+}
